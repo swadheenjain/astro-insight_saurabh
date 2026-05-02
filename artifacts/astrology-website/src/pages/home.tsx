@@ -1,0 +1,418 @@
+import { useState, useEffect } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { 
+  Star, Moon, Sun, Compass, Sparkles, BookOpen, Users, Award, MoveRight, ChevronDown
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { useToast } from "@/hooks/use-toast";
+
+const bookingSchema = z.object({
+  name: z.string().min(2, { message: "Name is required" }),
+  email: z.string().email({ message: "Invalid email address" }),
+  service: z.string().min(1, { message: "Please select a service" }),
+  message: z.string().min(10, { message: "Please provide some context" }),
+});
+
+export default function Home() {
+  const { scrollYProgress } = useScroll();
+  const yBg = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacityHero = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof bookingSchema>>({
+    resolver: zodResolver(bookingSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      service: "career",
+      message: "",
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof bookingSchema>) {
+    toast({
+      title: "Consultation Request Sent",
+      description: "Saurabh's team will contact you within 24 hours.",
+    });
+    form.reset();
+  }
+
+  const services = [
+    { title: "Career Guidance", icon: Compass, desc: "Navigate career crossroads using planetary alignments and timing." },
+    { title: "Business Consultation", icon: Sparkles, desc: "Auspicious timing and direction for new business ventures." },
+    { title: "Marriage & Compatibility", icon: Star, desc: "Deep compatibility analysis, timing, and harmony in marriage." },
+    { title: "Birth Chart Reading", icon: Moon, desc: "Comprehensive natal chart analysis covering destiny and karmic patterns." },
+    { title: "Love & Relationships", icon: Users, desc: "Understand your love patterns and attract the right partner." },
+    { title: "Job Change & Promotion", icon: Sun, desc: "Strategic insights on when and how to make your next career move." },
+    { title: "Karmic Alignment", icon: BookOpen, desc: "Understand past-life karma and align with your soul's true purpose." },
+  ];
+
+  return (
+    <main className="min-h-screen bg-background overflow-hidden selection:bg-primary/30">
+      
+      {/* Background Elements */}
+      <div className="fixed inset-0 pointer-events-none z-0 mix-blend-screen opacity-40">
+        <img src="/images/parchment.png" alt="" className="w-full h-full object-cover" />
+      </div>
+
+      {/* Hero Section */}
+      <section className="relative min-h-[100svh] flex flex-col justify-center pt-20 pb-32 z-10 overflow-hidden">
+        <motion.div 
+          className="absolute inset-0 z-0"
+          style={{ y: yBg }}
+        >
+          <img src="/images/hero-bg.png" alt="Celestial Background" className="w-full h-full object-cover opacity-60" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/60 to-background" />
+        </motion.div>
+
+        <div className="container relative z-10 mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            style={{ opacity: opacityHero }}
+            className="max-w-4xl flex flex-col items-center"
+          >
+            <div className="mb-6 relative w-32 h-32 md:w-40 md:h-40">
+              <img src="/images/mandala.png" alt="Sacred Geometry" className="w-full h-full object-contain animate-[spin_60s_linear_infinite]" />
+            </div>
+            
+            <p className="text-primary tracking-[0.2em] uppercase text-sm md:text-base mb-4 font-sans">
+              Vedic Astrology Consultant
+            </p>
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif text-gradient-gold mb-6 leading-tight">
+              Saurabh Ajmera
+            </h1>
+            <p className="text-lg md:text-2xl text-muted-foreground font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+              Bridging ancient Vedic wisdom with the challenges of modern life. Find clarity in your career, relationships, and soul's purpose.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 items-center">
+              <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-serif tracking-widest uppercase px-8 h-14 text-sm w-full sm:w-auto" onClick={() => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' })}>
+                Book Consultation
+              </Button>
+              <Button size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/10 font-serif tracking-widest uppercase px-8 h-14 text-sm w-full sm:w-auto backdrop-blur-sm" onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}>
+                Meet Saurabh
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-primary/50 animate-bounce"
+        >
+          <ChevronDown size={32} strokeWidth={1} />
+        </motion.div>
+      </section>
+
+      {/* Stats / Social Proof Strip */}
+      <section className="relative z-20 border-y border-primary/20 bg-background/80 backdrop-blur-xl">
+        <div className="container mx-auto px-6 py-12">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-primary/10">
+            <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:0.1 }}>
+              <div className="text-4xl font-serif text-primary mb-2">10+</div>
+              <div className="text-xs tracking-widest uppercase text-muted-foreground">Years Experience</div>
+            </motion.div>
+            <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:0.2 }}>
+              <div className="text-4xl font-serif text-primary mb-2">1000+</div>
+              <div className="text-xs tracking-widest uppercase text-muted-foreground">Clients Guided</div>
+            </motion.div>
+            <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:0.3 }}>
+              <div className="text-4xl font-serif text-primary mb-2">Vedic</div>
+              <div className="text-xs tracking-widest uppercase text-muted-foreground">Specialization</div>
+            </motion.div>
+            <motion.div initial={{ opacity:0, y:20 }} whileInView={{ opacity:1, y:0 }} viewport={{ once:true }} transition={{ delay:0.4 }}>
+              <div className="text-4xl font-serif text-primary mb-2">Global</div>
+              <div className="text-xs tracking-widest uppercase text-muted-foreground">Client Base</div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="relative z-10 py-32 bg-background" id="services">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-5xl font-serif text-gradient-gold mb-4">Areas of Guidance</h2>
+            <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto"></div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+            {services.map((service, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1, duration: 0.6 }}
+                className={idx === services.length - 1 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""}
+              >
+                <Card className="bg-secondary/50 border-primary/10 hover:border-primary/30 transition-colors duration-500 overflow-hidden group h-full">
+                  <CardContent className="p-8 relative h-full flex flex-col">
+                    <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
+                      <service.icon size={100} />
+                    </div>
+                    <service.icon className="text-primary mb-6" size={32} strokeWidth={1.5} />
+                    <h3 className="text-xl font-serif text-foreground mb-3">{service.title}</h3>
+                    <p className="text-muted-foreground font-light leading-relaxed">{service.desc}</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section className="relative z-10 py-32 overflow-hidden" id="about">
+        <div className="absolute inset-0 bg-secondary/30" />
+        <div className="container relative mx-auto px-6 lg:px-12">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <motion.div 
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+              <div className="aspect-[3/4] rounded-sm overflow-hidden relative border border-primary/20 p-2">
+                <div className="absolute inset-0 bg-primary/10" />
+                <img src="/images/portrait.png" alt="Saurabh Ajmera" className="w-full h-full object-cover filter contrast-125" />
+              </div>
+              <div className="absolute -bottom-10 -right-10 w-40 h-40 opacity-30 pointer-events-none">
+                <img src="/images/mandala.png" alt="" className="animate-[spin_40s_linear_infinite]" />
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <h2 className="text-3xl md:text-5xl font-serif text-gradient-gold mb-6">The Journey to the Stars</h2>
+              <p className="text-lg text-muted-foreground font-light mb-6 leading-relaxed">
+                For over a decade, I have dedicated myself to translating the profound complexity of Vedic astrology into actionable, clear guidance for modern individuals.
+              </p>
+              <p className="text-lg text-muted-foreground font-light mb-8 leading-relaxed">
+                My approach is not about deterministic fate, but about understanding the karmic currents of your life. When you know the cosmic weather, you can choose when to set sail and when to seek harbor.
+              </p>
+              
+              <div className="space-y-6">
+                <div className="flex gap-4">
+                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit">
+                    <BookOpen size={20} className="text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-lg text-foreground">Deep Vedic Roots</h4>
+                    <p className="text-sm text-muted-foreground">Trained in traditional Jyotish with a focus on practical application.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit">
+                    <Award size={20} className="text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-lg text-foreground">Ethical Practice</h4>
+                    <p className="text-sm text-muted-foreground">Consultations rooted in honesty, confidentiality, and spiritual integrity.</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="relative z-10 py-32 bg-secondary/20">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-5xl font-serif text-gradient-gold mb-4">The Consultation Process</h2>
+            <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto mb-6"></div>
+            <p className="text-muted-foreground font-light max-w-2xl mx-auto">A structured, deeply personalized approach to understanding your cosmic blueprint.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-12 relative">
+            <div className="hidden md:block absolute top-12 left-1/6 right-1/6 h-px bg-primary/20" />
+            
+            {[
+              { step: "01", title: "Submit Details", desc: "Share your exact birth details (date, time, and place) along with your current concerns." },
+              { step: "02", title: "Chart Analysis", desc: "Saurabh spends time meditating and deeply analyzing your natal chart and current planetary periods before you meet." },
+              { step: "03", title: "Live Session", desc: "A comprehensive 60-90 minute virtual consultation offering clarity, timing, and actionable remedies." }
+            ].map((process, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.2 }}
+                className="relative text-center"
+              >
+                <div className="w-24 h-24 mx-auto bg-background border border-primary/30 rounded-full flex items-center justify-center font-serif text-2xl text-primary mb-6 relative z-10 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+                  {process.step}
+                </div>
+                <h3 className="text-xl font-serif text-foreground mb-3">{process.title}</h3>
+                <p className="text-muted-foreground font-light leading-relaxed">{process.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="relative z-10 py-32 bg-background">
+        <div className="container mx-auto px-6 lg:px-12 text-center">
+          <h2 className="text-3xl md:text-5xl font-serif text-gradient-gold mb-16">Voices of Clarity</h2>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { text: "Saurabh's reading of my career transit was unnervingly accurate. He advised me to wait 3 months before starting my business, and it made all the difference.", author: "Vikram S.", role: "Entrepreneur" },
+              { text: "I approached him during a severe marriage crisis. His calm, non-judgmental analysis of our charts gave us a completely new perspective on our karmic ties.", author: "Priya M.", role: "Architect" },
+              { text: "Unlike other astrologers who induce fear, Saurabh brings peace. His session felt like therapy guided by the stars. Truly profound experience.", author: "Amit D.", role: "Software Engineer" }
+            ].map((testimonial, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.2 }}
+                className="bg-secondary/30 p-8 border border-primary/10 relative"
+              >
+                <div className="text-primary text-4xl font-serif absolute top-4 left-6 opacity-20">"</div>
+                <p className="text-muted-foreground italic mb-6 relative z-10">"{testimonial.text}"</p>
+                <div className="border-t border-primary/20 pt-4 mt-auto">
+                  <div className="font-serif text-foreground">{testimonial.author}</div>
+                  <div className="text-xs text-primary uppercase tracking-wider">{testimonial.role}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Booking / Contact */}
+      <section className="relative z-10 py-32 border-t border-primary/20" id="booking">
+        <div className="absolute inset-0 bg-background" />
+        <div className="container relative mx-auto px-6 lg:px-12 max-w-5xl">
+          <div className="bg-secondary/50 border border-primary/20 p-8 md:p-16 rounded-sm shadow-2xl">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-4xl font-serif text-gradient-gold mb-4">Seek Cosmic Counsel</h2>
+              <p className="text-muted-foreground">Request a private consultation. Sessions are conducted virtually worldwide.</p>
+            </div>
+
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Full Name</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Your name" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Email Address</FormLabel>
+                        <FormControl>
+                          <Input placeholder="your@email.com" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+                
+                <FormField
+                  control={form.control}
+                  name="service"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Area of Focus</FormLabel>
+                      <FormControl>
+                        <select 
+                          className="flex h-12 w-full rounded-md border border-primary/20 bg-background/50 px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                          {...field}
+                        >
+                          <option value="career">Career & Business</option>
+                          <option value="marriage">Marriage & Relationships</option>
+                          <option value="chart">Full Birth Chart Reading</option>
+                          <option value="karma">Karmic Alignment</option>
+                          <option value="other">Other Inquiry</option>
+                        </select>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="message"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Brief Context</FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          placeholder="Briefly describe what you are seeking guidance on..." 
+                          className="bg-background/50 border-primary/20 focus-visible:ring-primary min-h-[120px]" 
+                          {...field} 
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="pt-4 flex justify-center">
+                  <Button type="submit" size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 font-serif tracking-widest uppercase px-12 h-14 w-full md:w-auto">
+                    Request Booking <MoveRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-primary/10 py-12 bg-background z-20 relative">
+        <div className="container mx-auto px-6 text-center">
+          <div className="w-16 h-16 mx-auto mb-6 opacity-50">
+             <img src="/images/mandala.png" alt="" />
+          </div>
+          <div className="font-serif text-2xl text-gradient-gold mb-2">Saurabh Ajmera</div>
+          <div className="text-muted-foreground text-sm tracking-widest uppercase mb-8">Vedic Astrology Consultant</div>
+          <div className="text-muted-foreground/50 text-xs">
+            © {new Date().getFullYear()} Saurabh Ajmera. All rights reserved.
+          </div>
+        </div>
+      </footer>
+    </main>
+  );
+}

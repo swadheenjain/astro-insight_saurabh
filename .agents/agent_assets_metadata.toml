@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "tWBoEiLa9a-6OfB1ym_Jz"
+uri = "file://artifacts/astrology-website/public/images/hero-bg.png"
+type = "image"
+title = "Deep cosmic celestial hero background"
+
+[[generated]]
+id = "c_l_TAJpzIERVKKDsjM1h"
+uri = "file://artifacts/astrology-website/public/images/portrait.png"
+type = "image"
+title = "Saurabh Ajmera portrait study"
+
+[[generated]]
+id = "ZZCukprAfv5i78qnSMab4"
+uri = "file://artifacts/astrology-website/public/images/mandala.png"
+type = "image"
+title = "Golden sacred geometry mandala"
+
+[[generated]]
+id = "Q-KTIdK54rQy5i5zX5Coi"
+uri = "file://artifacts/astrology-website/public/images/parchment.png"
+type = "image"
+title = "Aged parchment texture map"
