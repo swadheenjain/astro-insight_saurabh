@@ -25,6 +25,11 @@ const bookingSchema = z.object({
   name: z.string().min(2, { message: "Name is required" }),
   email: z.string().email({ message: "Invalid email address" }),
   service: z.string().min(1, { message: "Please select a service" }),
+  dob: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, { message: "Enter date as DD/MM/YYYY" }),
+  timeOfBirth: z.string().min(1, { message: "Time of birth is required" }),
+  placeOfBirth: z.string().min(2, { message: "Place of birth is required" }),
+  state: z.string().min(2, { message: "State is required" }),
+  country: z.string().min(2, { message: "Country is required" }),
   message: z.string().min(10, { message: "Please provide some context" }),
 });
 
@@ -39,7 +44,12 @@ export default function Home() {
     defaultValues: {
       name: "",
       email: "",
-      service: "career",
+      service: "birth-chart",
+      dob: "",
+      timeOfBirth: "",
+      placeOfBirth: "",
+      state: "",
+      country: "",
       message: "",
     },
   });
@@ -351,6 +361,93 @@ export default function Home() {
                   />
                 </div>
                 
+                {/* Birth Details */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="dob"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Date of Birth</FormLabel>
+                        <FormControl>
+                          <Input
+                            placeholder="DD/MM/YYYY"
+                            maxLength={10}
+                            className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12"
+                            {...field}
+                            onChange={(e) => {
+                              let v = e.target.value.replace(/\D/g, "");
+                              if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+                              if (v.length >= 6) v = v.slice(0, 5) + "/" + v.slice(5, 9);
+                              field.onChange(v);
+                            }}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="timeOfBirth"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Time of Birth</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="time"
+                            className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12"
+                            {...field}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid md:grid-cols-3 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="placeOfBirth"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Place of Birth</FormLabel>
+                        <FormControl>
+                          <Input placeholder="City / Town" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="state"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">State</FormLabel>
+                        <FormControl>
+                          <Input placeholder="State / Province" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="country"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Country</FormLabel>
+                        <FormControl>
+                          <Input placeholder="Country" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
                 <FormField
                   control={form.control}
                   name="service"
