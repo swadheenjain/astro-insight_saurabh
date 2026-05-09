@@ -59,11 +59,27 @@ export default function Home() {
   });
 
   function onSubmit(values: z.infer<typeof bookingSchema>) {
-    toast({
-      title: "Consultation Request Sent",
-      description: "Saurabh's team will contact you within 24 hours.",
-    });
-    form.reset();
+    const message = [
+      `*New Consultation Request — Saurabh Ajmera Astrology*`,
+      ``,
+      `*Name:* ${values.name}`,
+      `*Email:* ${values.email}`,
+      `*Phone:* ${values.phone}`,
+      ``,
+      `*Service Requested:* ${values.service.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}`,
+      ``,
+      `*Date of Birth:* ${values.dob}`,
+      `*Time of Birth:* ${values.timeOfBirth} ${values.ampm}`,
+      `*Place of Birth:* ${values.placeOfBirth}`,
+      `*State:* ${values.state}`,
+      `*Country:* ${values.country}`,
+      ``,
+      `*Message:*`,
+      values.message,
+    ].join("\n");
+
+    const encoded = encodeURIComponent(message);
+    window.open(`https://wa.me/917838091470?text=${encoded}`, "_blank");
   }
 
   const services = [
