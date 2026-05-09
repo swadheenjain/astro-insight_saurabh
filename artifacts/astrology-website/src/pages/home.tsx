@@ -362,11 +362,14 @@ export default function Home() {
                           className="flex h-12 w-full rounded-md border border-primary/20 bg-background/50 px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                           {...field}
                         >
-                          <option value="career">Career & Business</option>
-                          <option value="marriage">Marriage & Relationships</option>
-                          <option value="chart">Full Birth Chart Reading</option>
-                          <option value="karma">Karmic Alignment</option>
-                          <option value="other">Other Inquiry</option>
+                          <option value="birth-chart">Birth Chart Analysis</option>
+                          <option value="career-finance">Career & Finance Guidance</option>
+                          <option value="marriage-relationship">Marriage & Relationship Guidance</option>
+                          <option value="muhurat">Muhurat</option>
+                          <option value="education">Education Counselling</option>
+                          <option value="annual-horoscope">Annual Horoscope</option>
+                          <option value="gemstone-rudraksha">Gem Stone & Rudraksha Recommendation</option>
+                          <option value="prashna-kundli">Prashna Kundli</option>
                         </select>
                       </FormControl>
                       <FormMessage />
