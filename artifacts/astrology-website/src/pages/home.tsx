@@ -58,7 +58,17 @@ export default function Home() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof bookingSchema>) {
+  async function onSubmit(values: z.infer<typeof bookingSchema>) {
+    try {
+      await fetch("/api/consultations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+    } catch {
+      // Silently continue — WhatsApp still opens even if DB save fails
+    }
+
     const message = [
       `*New Consultation Request — Saurabh Ajmera Astrology*`,
       ``,
