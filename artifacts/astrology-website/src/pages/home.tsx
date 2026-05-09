@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { 
-  Star, Moon, Sun, Compass, Sparkles, BookOpen, Users, Award, MoveRight, ChevronDown
+  Star, Moon, Sun, Compass, Sparkles, BookOpen, Users, Award, MoveRight, ChevronDown, Phone, Mail, MapPin
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -106,6 +106,26 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background overflow-hidden selection:bg-primary/30">
       
+      {/* Top Contact Bar */}
+      <div className="relative z-50 bg-background/95 border-b border-primary/20 backdrop-blur-sm">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-1 py-2 text-xs text-muted-foreground">
+            <a href="tel:+917838091470" className="flex items-center gap-1.5 hover:text-primary transition-colors">
+              <Phone size={11} className="text-primary/70" />
+              +91-7838091470
+            </a>
+            <a href="mailto:saurabhajmera86@gmail.com" className="flex items-center gap-1.5 hover:text-primary transition-colors">
+              <Mail size={11} className="text-primary/70" />
+              saurabhajmera86@gmail.com
+            </a>
+            <span className="flex items-center gap-1.5">
+              <MapPin size={11} className="text-primary/70 shrink-0" />
+              Alpha Corp Gurgaon One, Sector 84, Gurgaon – 122004, India
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Background Elements */}
       <div className="fixed inset-0 pointer-events-none z-0 mix-blend-screen opacity-40">
         <img src="/images/parchment.png" alt="" className="w-full h-full object-cover" />
