@@ -237,7 +237,7 @@ export default function Home() {
             >
               <div className="aspect-[3/4] rounded-sm overflow-hidden relative border border-primary/20 p-2">
                 <div className="absolute inset-0 bg-primary/10" />
-                <img src="/images/portrait.png" alt="Saurabh Ajmera" className="w-full h-full object-cover filter contrast-125" />
+                <img src="/images/saurabh.jpeg" alt="Saurabh Ajmera" className="w-full h-full object-cover object-top" />
               </div>
               <div className="absolute -bottom-10 -right-10 w-40 h-40 opacity-30 pointer-events-none">
                 <img src="/images/mandala.png" alt="" className="animate-[spin_40s_linear_infinite]" />
