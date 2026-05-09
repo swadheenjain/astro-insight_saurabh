@@ -326,9 +326,9 @@ export default function Home() {
             <div className="hidden md:block absolute top-12 left-1/6 right-1/6 h-px bg-primary/20" />
             
             {[
-              { step: "01", title: "Submit Details", desc: "Share your exact birth details (date, time, and place) along with your current concerns." },
-              { step: "02", title: "Chart Analysis", desc: "Saurabh spends time meditating and deeply analyzing your natal chart and current planetary periods before you meet." },
-              { step: "03", title: "Live Session", desc: "A comprehensive 60-90 minute virtual consultation offering clarity, timing, and actionable remedies." }
+              { step: "01", title: "Submit Details", desc: "Share your exact birth details (date, time, and place) along with your current concerns.", onClick: () => document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' }) },
+              { step: "02", title: "Chart Analysis", desc: "Saurabh spends time meditating and deeply analyzing your natal chart and current planetary periods before you meet.", onClick: undefined },
+              { step: "03", title: "Live Session", desc: "A focused 30-minute virtual consultation offering clarity, timing, and actionable remedies. ₹1,100 per session.", onClick: undefined }
             ].map((process, idx) => (
               <motion.div
                 key={idx}
@@ -336,13 +336,15 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.2 }}
-                className="relative text-center"
+                className={`relative text-center ${process.onClick ? 'cursor-pointer group' : ''}`}
+                onClick={process.onClick}
               >
-                <div className="w-24 h-24 mx-auto bg-background border border-primary/30 rounded-full flex items-center justify-center font-serif text-2xl text-primary mb-6 relative z-10 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+                <div className={`w-24 h-24 mx-auto bg-background border border-primary/30 rounded-full flex items-center justify-center font-serif text-2xl text-primary mb-6 relative z-10 shadow-[0_0_30px_rgba(212,175,55,0.1)] ${process.onClick ? 'group-hover:bg-primary/10 group-hover:shadow-[0_0_40px_rgba(212,175,55,0.25)] transition-all duration-300' : ''}`}>
                   {process.step}
                 </div>
-                <h3 className="text-xl font-serif text-foreground mb-3">{process.title}</h3>
+                <h3 className={`text-xl font-serif mb-3 ${process.onClick ? 'text-primary group-hover:underline underline-offset-4' : 'text-foreground'}`}>{process.title}</h3>
                 <p className="text-muted-foreground font-light leading-relaxed">{process.desc}</p>
+                {process.onClick && <p className="text-xs text-primary/60 mt-2 tracking-wide uppercase">Click to book →</p>}
               </motion.div>
             ))}
           </div>
