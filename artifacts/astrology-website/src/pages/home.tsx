@@ -53,13 +53,14 @@ export default function Home() {
   }
 
   const services = [
-    { title: "Career Guidance", icon: Compass, desc: "Navigate career crossroads using planetary alignments and timing." },
-    { title: "Business Consultation", icon: Sparkles, desc: "Auspicious timing and direction for new business ventures." },
-    { title: "Marriage & Compatibility", icon: Star, desc: "Deep compatibility analysis, timing, and harmony in marriage." },
-    { title: "Birth Chart Reading", icon: Moon, desc: "Comprehensive natal chart analysis covering destiny and karmic patterns." },
-    { title: "Love & Relationships", icon: Users, desc: "Understand your love patterns and attract the right partner." },
-    { title: "Job Change & Promotion", icon: Sun, desc: "Strategic insights on when and how to make your next career move." },
-    { title: "Karmic Alignment", icon: BookOpen, desc: "Understand past-life karma and align with your soul's true purpose." },
+    { title: "Birth Chart Analysis", icon: Moon, desc: "A comprehensive reading of your natal chart — uncovering your personality, destiny, life purpose, and karmic blueprint." },
+    { title: "Career & Finance Guidance", icon: Compass, desc: "Strategic planetary insights to navigate career transitions, business timing, financial growth, and professional milestones." },
+    { title: "Marriage & Relationship Guidance", icon: Star, desc: "Compatibility analysis, timing of marriage, and harmony in relationships using synastry and composite chart techniques." },
+    { title: "Muhurat", icon: Sun, desc: "Selection of auspicious dates and times for weddings, business launches, property purchases, travel, and all important beginnings." },
+    { title: "Education Counselling", icon: BookOpen, desc: "Identify your strongest fields of study, the right timing for exams and admissions, and the academic path aligned with your chart." },
+    { title: "Annual Horoscope", icon: Sparkles, desc: "A detailed year-ahead forecast based on planetary transits and dashas — revealing opportunities, challenges, and key life themes." },
+    { title: "Gem Stone & Rudraksha Recommendation", icon: Award, desc: "Personalised recommendations for gemstones and Rudraksha beads based on your natal chart to strengthen beneficial planetary energies." },
+    { title: "Prashna Kundli", icon: Users, desc: "Instant answers to your burning questions using the ancient Prashna (Horary) system — no birth details required." },
   ];
 
   return (
@@ -155,15 +156,14 @@ export default function Home() {
             <div className="h-px w-24 bg-gradient-to-r from-transparent via-primary/50 to-transparent mx-auto"></div>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {services.map((service, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, duration: 0.6 }}
-                className={idx === services.length - 1 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""}
+                transition={{ delay: idx * 0.08, duration: 0.6 }}
               >
                 <Card className="bg-secondary/50 border-primary/10 hover:border-primary/30 transition-colors duration-500 overflow-hidden group h-full">
                   <CardContent className="p-8 relative h-full flex flex-col">
