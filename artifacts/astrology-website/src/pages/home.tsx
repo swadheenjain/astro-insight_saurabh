@@ -19,6 +19,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
+import { CosmicCharts } from "@/components/cosmic-charts";
 
 const bookingSchema = z.object({
   name: z.string().min(2, { message: "Name is required" }),
@@ -179,6 +180,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <CosmicCharts />
 
       {/* About Section */}
       <section className="relative z-10 py-32 overflow-hidden" id="about">
