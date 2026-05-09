@@ -251,33 +251,63 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.2 }}
             >
               <h2 className="text-3xl md:text-5xl font-serif text-gradient-gold mb-6">The Journey to the Stars</h2>
+              <p className="text-lg text-muted-foreground font-light mb-5 leading-relaxed">
+                For over a decade, the stars have guided my journey — and through them, I've helped thousands find clarity in theirs.
+              </p>
+              <p className="text-lg text-muted-foreground font-light mb-5 leading-relaxed">
+                My tryst with astrology began not in a classroom, but in a moment of wonder. Years ago, a pandit ji prepared my birth Kundali. What struck me wasn't just the chart itself — it was how accurate it was. Event after event, phase after phase, my life seemed to be unfolding almost exactly as the stars had mapped it out. It puzzled me deeply. How could planetary positions at the time of my birth hold such precise answers about my personality, my struggles, my path?
+              </p>
+              <p className="text-lg text-muted-foreground font-light mb-8 leading-relaxed italic">
+                That curiosity became an obsession. And that obsession became a calling.
+              </p>
+
+              <h3 className="font-serif text-2xl text-primary mb-4">My Approach — More Than Predictions</h3>
               <p className="text-lg text-muted-foreground font-light mb-6 leading-relaxed">
-                For over a decade, I have dedicated myself to translating the profound complexity of Vedic astrology into actionable, clear guidance for modern individuals.
+                Over 10+ years and 1,000+ consultations, I've come to believe that astrology is not about telling you what will happen — it's about helping you understand <em>why</em>, and what to do with it.
               </p>
               <p className="text-lg text-muted-foreground font-light mb-8 leading-relaxed">
-                My approach is not about deterministic fate, but about understanding the karmic currents of your life. When you know the cosmic weather, you can choose when to set sail and when to seek harbor.
+                Every session with me begins with deep study of your chart. I don't rush. I sit with your Kundali, understand the interplay of planets, houses, and dashas — before I say a single word to you.
               </p>
-              
-              <div className="space-y-6">
+
+              <p className="text-sm uppercase tracking-widest text-primary/70 mb-5">Here's what you can expect from a consultation with Saurabh:</p>
+
+              <div className="space-y-6 mb-8">
                 <div className="flex gap-4">
-                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit">
-                    <BookOpen size={20} className="text-primary" />
+                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit shrink-0">
+                    <Star size={18} className="text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-lg text-foreground">Deep Vedic Roots</h4>
-                    <p className="text-sm text-muted-foreground">Trained in traditional Jyotish with a focus on practical application.</p>
+                    <h4 className="font-serif text-lg text-foreground mb-1">Karma Alignment</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">Your chart is a map of your karmic blueprint. I help you understand which actions, habits, and choices are naturally aligned with your planetary energy — and which ones are working against you. Small shifts in alignment can create profound changes in outcomes.</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit">
-                    <Award size={20} className="text-primary" />
+                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit shrink-0">
+                    <BookOpen size={18} className="text-primary" />
                   </div>
                   <div>
-                    <h4 className="font-serif text-lg text-foreground">Ethical Practice</h4>
-                    <p className="text-sm text-muted-foreground">Consultations rooted in honesty, confidentiality, and spiritual integrity.</p>
+                    <h4 className="font-serif text-lg text-foreground mb-1">Identifying Your Flourishing Zones</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">Every chart has areas of natural strength and abundance — career, relationships, creativity, wealth. I help you identify these clearly so you can invest your energy where the universe is already rooting for you.</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <div className="mt-1 bg-primary/10 p-2 rounded-full h-fit shrink-0">
+                    <Award size={18} className="text-primary" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-lg text-foreground mb-1">Honest Conversations About Difficult Areas</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">No chart is without its challenges. Where there are difficult planetary combinations, I don't hide them — but I also don't leave you in fear. My job is to prepare you mentally and emotionally, so that when a tough phase arrives, you meet it with awareness and not panic. Forewarned is forearmed.</p>
                   </div>
                 </div>
               </div>
+
+              <h3 className="font-serif text-2xl text-primary mb-4">Why People Come Back to Saurabh</h3>
+              <p className="text-lg text-muted-foreground font-light mb-5 leading-relaxed">
+                My clients often tell me that what sets my consultations apart is that they leave feeling <em>equipped</em>, not just informed. Astrology, in my practice, is a tool for self-awareness — not a fatalistic verdict.
+              </p>
+              <p className="text-lg text-muted-foreground font-light leading-relaxed">
+                Whether you're at a crossroads in career, navigating relationships, or simply trying to understand why life feels stuck — your Kundali holds answers that are uniquely yours. I'm here to help you read them.
+              </p>
             </motion.div>
           </div>
         </div>
