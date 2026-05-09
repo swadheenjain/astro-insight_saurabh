@@ -24,9 +24,11 @@ import { CosmicCharts } from "@/components/cosmic-charts";
 const bookingSchema = z.object({
   name: z.string().min(2, { message: "Name is required" }),
   email: z.string().email({ message: "Invalid email address" }),
+  phone: z.string().min(7, { message: "Phone number is required" }),
   service: z.string().min(1, { message: "Please select a service" }),
   dob: z.string().regex(/^\d{2}\/\d{2}\/\d{4}$/, { message: "Enter date as DD/MM/YYYY" }),
   timeOfBirth: z.string().min(1, { message: "Time of birth is required" }),
+  ampm: z.enum(["AM", "PM"]),
   placeOfBirth: z.string().min(2, { message: "Place of birth is required" }),
   state: z.string().min(2, { message: "State is required" }),
   country: z.string().min(2, { message: "Country is required" }),
@@ -44,9 +46,11 @@ export default function Home() {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       service: "birth-chart",
       dob: "",
       timeOfBirth: "",
+      ampm: "AM",
       placeOfBirth: "",
       state: "",
       country: "",
@@ -360,6 +364,20 @@ export default function Home() {
                     )}
                   />
                 </div>
+
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Phone Number</FormLabel>
+                      <FormControl>
+                        <Input placeholder="+91 98765 43210" className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 
                 {/* Birth Details */}
                 <div className="grid md:grid-cols-2 gap-6">
@@ -387,23 +405,50 @@ export default function Home() {
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="timeOfBirth"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-primary font-serif tracking-widest uppercase text-xs">Time of Birth</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="time"
-                            className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  <div>
+                    <label className="text-primary font-serif tracking-widest uppercase text-xs block mb-2">Time of Birth</label>
+                    <div className="flex gap-2">
+                      <FormField
+                        control={form.control}
+                        name="timeOfBirth"
+                        render={({ field }) => (
+                          <FormItem className="flex-1">
+                            <FormControl>
+                              <Input
+                                placeholder="HH:MM"
+                                maxLength={5}
+                                className="bg-background/50 border-primary/20 focus-visible:ring-primary h-12"
+                                {...field}
+                                onChange={(e) => {
+                                  let v = e.target.value.replace(/\D/g, "");
+                                  if (v.length >= 3) v = v.slice(0, 2) + ":" + v.slice(2, 4);
+                                  field.onChange(v);
+                                }}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="ampm"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormControl>
+                              <select
+                                className="h-12 rounded-md border border-primary/20 bg-background/50 px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary w-20"
+                                {...field}
+                              >
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                              </select>
+                            </FormControl>
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-6">
